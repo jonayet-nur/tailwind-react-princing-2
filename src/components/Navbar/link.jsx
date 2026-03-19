@@ -4,7 +4,7 @@ const Link = ({name}) => {
   return (
     
         
-        <li className='mr-10 '>
+        <li className='mr-10 p-2 hover:text-amber-500  text-2xl'>
             <a href={name.url}>{name.name}</a>
             </li>
     

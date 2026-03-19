@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Link from './link';
+import { Menu, X } from 'lucide-react';
 const navLinks = [
   {
     id: 1,
@@ -28,6 +29,8 @@ const navLinks = [
   }
 ];
  const Navbar = () => {
+    const [open,setOpen]=useState(false)
+    const links =   navLinks.map(route => <Link key = {route.id} name = {route}></Link>)
   return (
     // 1st way 
 //    <ul className='flex justify-center items-center mt-8'>
@@ -35,12 +38,24 @@ const navLinks = [
 //         navLinks.map(routes =><li className='mr-10'><a href={routes.url}>{routes.name}</a></li>)
 //     }
 //    </ul>
-<nav>
-   <ul className='flex justify-center items-center'> 
+<nav className='flex justify-between items-center mx-5 mt-4'>
+    <span className='flex items-center' onClick={()=>setOpen(!open)}>
+        {
+            open?<X className='md:hidden '></X>:<Menu className='md:hidden'></Menu>
+        }
+        
+       <ul className={`md:hidden absolute ${open ? 'top-16':'-top-60'} duration-1000 bg-amber-100`}>
+        {links}
+       </ul>
+    <h3 className='ml-5 text-2xl '>My navbar</h3>
+    </span>
+   <ul className=' md:flex hidden'> 
     {
-        navLinks.map(route => <Link key = {route.id} name = {route}></Link>)
+      links
     }
+    
    </ul>
+   <button className='btn btn-soft btn-secondary'>Sign in</button>
 </nav>
   )
 }
